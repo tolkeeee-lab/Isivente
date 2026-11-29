@@ -741,6 +741,32 @@ export const DEFAULT_CATALOG: CatalogProduct[] = [
     bundles: [
       { name: "Masseur de Genou Électrique Sans Fil Chauffant™ (1 Appareil Universel + Câble USB-C)", price: 19900 }
     ]
+  },
+  {
+    id: "poele-titane-default",
+    title: "Poêle Titane Pur Forgée 30 cm Sans Revêtement™ — Couvercle Verre & Spatule Inox",
+    shortTitle: "Poêle Titane 30 cm",
+    slug: "poele-titane",
+    price: 19900,
+    accentColor: "#C81E1E",
+    keywords: [
+      "poele",
+      "poêle",
+      "poele titane",
+      "poele sans revetement",
+      "poele inox",
+      "poele 30cm",
+      "poele forgee",
+      "casserole",
+      "cuisine saine",
+      "couvercle verre",
+    ],
+    image_url: "/images/poele-titane/hero-1.jpg",
+    image: "/images/poele-titane/hero-1.jpg",
+    headline: "Cuisinez sainement sans revêtement toxique avec la Poêle Titane Pur Forgée 30 cm (tous feux, induction & ustensiles métalliques) + couvercle verre et spatule inox offerts.",
+    bundles: [
+      { name: "Poêle Titane Pur Forgée 30 cm + Couvercle Verre + Spatule Inox", price: 19900 }
+    ]
   }
 ];
 

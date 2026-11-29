@@ -43,6 +43,7 @@ const LANDING_LOADERS: Record<string, React.ComponentType<any>> = {
   "masseur-vibrant": dynamic(() => import("@/components/features/MasseurVibrantLanding")),
   "coussin-masseur": dynamic(() => import("@/components/features/CoussinMasseurLanding")),
   "masseur-genou": dynamic(() => import("@/components/features/MasseurGenouLanding")),
+  "poele-titane": dynamic(() => import("@/components/features/PoeleTitaneLanding")),
 };
 
 const ProductLanding = dynamic(() => import("@/components/features/ProductLanding"));
