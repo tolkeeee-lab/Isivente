@@ -21,6 +21,7 @@ import {
   DoorOpen,
   Home,
   CheckCheck,
+  MessageCircle,
 } from "lucide-react";
 import { saveNewOrder } from "@/lib/ordersStorage";
 import { usePagePresence } from "@/hooks/usePagePresence";
@@ -456,6 +457,36 @@ export default function MoustiquairePorteLanding({ slug = "moustiquaire-porte" }
             onSubmit={handleOrderSubmit}
             isSubmitting={isSubmitting}
           />
+          <div className="mt-4 p-4 rounded-2xl bg-[#f0fdf4] border-2 border-[#25D366]/60 shadow-sm space-y-2.5 text-center">
+            <div className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[#15803d]">
+              <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
+              <span>Service Client en ligne · Cotonou &amp; Calavi</span>
+            </div>
+            <a
+              href={`https://wa.me/2290192901817?text=${encodeURIComponent(
+                "Bonjour Isivente ! Je souhaite commander la Moustiquaire de Porte Magnétique Automatique à 16 900 FCFA (paiement à la livraison)."
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                recordInteraction();
+                trackAddToCart({
+                  content_name: selectedBundle.name,
+                  content_ids: [slug],
+                  value: selectedBundle.price,
+                  currency: "XOF",
+                });
+              }}
+              className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-[#25D366] hover:bg-[#1fb855] text-white font-extrabold text-base shadow-lg shadow-[#25D366]/30 transition-all active:scale-[0.98]"
+            >
+              <MessageCircle className="w-5 h-5 stroke-[2.25] fill-white/15" />
+              <span>Commander sur WhatsApp (1 clic)</span>
+              <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+            </a>
+            <p className="text-[11px] font-medium text-slate-600">
+              Réponse rapide · Paiement en espèces uniquement après vérification
+            </p>
+          </div>
         </div>
 
         {/* ── 8. GRILLE DES 4 BÉNÉFICES MAJEURS ── */}
