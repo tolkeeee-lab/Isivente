@@ -17,11 +17,22 @@ export interface NotificationOrderData {
   quantity?: number;
   status?: string;
   created_at?: string;
+  // Isolation multi-boutiques SaaS : routage dédié vers le vendeur propriétaire
+  is_saas_tenant?: boolean;
+  recipient_email?: string;
+  store_name?: string;
+  store_slug?: string;
+  currency?: string;
 }
 
 export async function sendOrderNotification(order: NotificationOrderData) {
-  const recipientEmail = process.env.NOTIFICATION_EMAIL || process.env.GMAIL_USER || "tolkeeee@gmail.com";
-  const formattedAmount = new Intl.NumberFormat("fr-FR").format(order.total_amount || 0) + " FCFA";
+  const isTenant = Boolean(order.is_saas_tenant);
+  const recipientEmail = isTenant
+    ? (order.recipient_email || "").trim()
+    : (process.env.NOTIFICATION_EMAIL || process.env.GMAIL_USER || "tolkeeee@gmail.com");
+  const brandName = (order.store_name || "Isivente").trim();
+  const currencyLabel = (order.currency || "FCFA").trim();
+  const formattedAmount = new Intl.NumberFormat("fr-FR").format(order.total_amount || 0) + " " + currencyLabel;
   const whatsappPhone = formatBeninPhoneForWhatsApp(order.customer_phone);
   const whatsappLink = whatsappPhone ? `https://wa.me/${whatsappPhone}` : "";
   const dateFormatted = new Date().toLocaleString("fr-FR", { timeZone: "Africa/Porto-Novo" });
@@ -41,7 +52,7 @@ export async function sendOrderNotification(order: NotificationOrderData) {
 
   const headerBg = "background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);";
 
-  const headerTitle = "🎉 Nouvelle Commande Isivente !";
+  const headerTitle = `🎉 Nouvelle Commande ${brandName} !`;
 
   const headerSubtitle = "Livraison Paiement à la réception (COD)";
 
@@ -78,7 +89,7 @@ export async function sendOrderNotification(order: NotificationOrderData) {
   const rawPass = process.env.GMAIL_APP_PASSWORD || process.env.EMAIL_PASS || "";
   const gmailAppPass = rawPass.replace(/\s+/g, "").trim();
 
-  if (gmailUser && gmailAppPass) {
+  if (recipientEmail && gmailUser && gmailAppPass) {
     if (gmailAppPass.length !== 16) {
       console.warn(`[Gmail SMTP Warning] Le mot de passe d'application Gmail fait ${gmailAppPass.length} caractères (16 requis par Google).`);
     }
@@ -97,7 +108,7 @@ export async function sendOrderNotification(order: NotificationOrderData) {
       });
 
       await transporter.sendMail({
-        from: `"Isivente Commandes 📦" <${gmailUser}>`,
+        from: `"${brandName} Commandes 📦" <${gmailUser}>`,
         to: recipientEmail,
         subject: emailSubject,
         html: emailHtml,
@@ -108,10 +119,10 @@ export async function sendOrderNotification(order: NotificationOrderData) {
     }
   }
 
-  // 2. TELEGRAM INSTANTANÉ (100% GRATUIT, ALERTE SONORE MOBILE INSTANTANÉE)
+  // 2. TELEGRAM INSTANTANÉ (réservé au fondateur — jamais pollué par une boutique SaaS)
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
-  if (botToken && chatId) {
+  if (!isTenant && botToken && chatId) {
     try {
       const tgTitle = "🎉 *NOUVELLE COMMANDE ISIVENTE !*";
       const message = `${tgTitle}\n\n` +
@@ -141,8 +152,10 @@ export async function sendOrderNotification(order: NotificationOrderData) {
     }
   }
 
-  // 3. PUSH NOTIFICATION SMARTPHONE INSTANTANÉE (ntfy.sh - SONNERIE & BANNIÈRE SUR ÉCRAN VERROUILLÉ)
-  const ntfyTopic = (process.env.NTFY_TOPIC || "isivente-commandes-tolkeeee").trim();
+  // 3. PUSH NOTIFICATION SMARTPHONE INSTANTANÉE (ntfy.sh - canal dédié par boutique SaaS ou canal fondateur)
+  const ntfyTopic = isTenant
+    ? (order.store_slug ? `isivente-shop-${order.store_slug.toLowerCase().replace(/[^a-z0-9-]/g, "")}` : "")
+    : (process.env.NTFY_TOPIC || "isivente-commandes-tolkeeee").trim();
   if (ntfyTopic) {
     try {
       const actions = whatsappLink
@@ -168,7 +181,7 @@ export async function sendOrderNotification(order: NotificationOrderData) {
 
   // 3. RESEND API (100% GRATUIT JUSQU'À 3000 EMAILS/MOIS)
   const resendApiKey = process.env.RESEND_API_KEY;
-  if (resendApiKey) {
+  if (recipientEmail && resendApiKey) {
     try {
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -190,7 +203,7 @@ export async function sendOrderNotification(order: NotificationOrderData) {
   }
 
   // 4. FORMSUBMIT FALLBACK (uniquement si aucun envoi direct n'a réussi)
-  if (!results.gmailSmtp && !results.resend) {
+  if (recipientEmail && !results.gmailSmtp && !results.resend) {
     try {
       const fsRes = await fetch(`https://formsubmit.co/ajax/${recipientEmail}`, {
         method: "POST",

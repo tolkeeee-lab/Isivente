@@ -285,6 +285,37 @@ export async function POST(req: NextRequest) {
           console.error("Server notify error:", e?.message)
         ),
       ]);
+    } else {
+      // Boutique SaaS (store_id défini) : alerte isolée vers l'email du vendeur + son canal push mobile ntfy dédié
+      try {
+        const { data: storeRow } = await supabase
+          .from("stores")
+          .select("name, slug, owner_id, currency")
+          .eq("id", storeId)
+          .maybeSingle();
+
+        let ownerEmail: string | undefined;
+        if (storeRow?.owner_id && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+          try {
+            const { data: userRes } = await supabase.auth.admin.getUserById(storeRow.owner_id);
+            ownerEmail = userRes?.user?.email || undefined;
+          } catch {}
+        }
+
+        if (storeRow) {
+          await sendOrderNotification({
+            ...savedOrder,
+            customer_email: customerEmail || undefined,
+            is_saas_tenant: true,
+            recipient_email: ownerEmail,
+            store_name: storeRow.name || "Boutique",
+            store_slug: storeRow.slug || undefined,
+            currency: storeRow.currency || "FCFA",
+          }).catch((e) => console.error("SaaS tenant notify error:", e?.message));
+        }
+      } catch (tenantErr: any) {
+        console.error("SaaS store lookup error:", tenantErr?.message);
+      }
     }
 
     const res = NextResponse.json({
