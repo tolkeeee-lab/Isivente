@@ -12,17 +12,10 @@ import {
   ChevronRight,
   CheckCircle2,
   Gamepad2,
-  Tv,
-  BatteryCharging,
-  Cpu,
-  Zap,
-  Gift,
   ArrowRight,
   Award,
-  Sparkles,
-  Headphones,
-  Save,
-  Check,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 import { saveNewOrder } from "@/lib/ordersStorage";
 import { usePagePresence } from "@/hooks/usePagePresence";
@@ -170,7 +163,43 @@ export default function R36SLanding({ slug = "r36s" }: { slug?: string }) {
   const [address, setAddress] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [orderError, setOrderError] = useState("");
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const [isVideoMuted, setIsVideoMuted] = useState(true);
   const orderSectionRef = useRef<HTMLDivElement>(null);
+  const videoContainerRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Lazy-mount de la vidéo uniquement quand l'utilisateur s'en approche (0 octet bloquant à l'ouverture)
+  useEffect(() => {
+    const el = videoContainerRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setShouldLoadVideo(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShouldLoadVideo(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "250px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const toggleVideoSound = () => {
+    const nextMuted = !isVideoMuted;
+    setIsVideoMuted(nextMuted);
+    if (videoRef.current) {
+      videoRef.current.muted = nextMuted;
+      if (!nextMuted) {
+        videoRef.current.play().catch(() => {});
+      }
+    }
+  };
 
   // Pilier 3 : Défilement automatique du carrousel avec pause au survol
   useEffect(() => {
@@ -341,7 +370,8 @@ export default function R36SLanding({ slug = "r36s" }: { slug?: string }) {
               src={CAROUSEL_IMAGES[activeImgIndex].src}
               alt={CAROUSEL_IMAGES[activeImgIndex].alt}
               fill
-              priority
+              priority={activeImgIndex === 0}
+              fetchPriority={activeImgIndex === 0 ? "high" : "auto"}
               sizes="(max-width: 768px) 100vw, 800px"
               className="object-cover transition-opacity duration-500"
             />
@@ -393,7 +423,7 @@ export default function R36SLanding({ slug = "r36s" }: { slug?: string }) {
                     : "border-transparent opacity-60 hover:opacity-100"
                 }`}
               >
-                <Image src={img.src} alt="" fill sizes="100px" className="object-cover" />
+                <Image src={img.src} alt="" fill loading="lazy" sizes="80px" className="object-cover" />
               </button>
             ))}
           </div>
@@ -521,13 +551,89 @@ export default function R36SLanding({ slug = "r36s" }: { slug?: string }) {
           </div>
         </section>
 
-        {/* ── 9. MISE EN SITUATION : EN VOYAGE ET DANS LA POCHE ── */}
+        {/* ── 9. DÉMONSTRATION VIDÉO AUTOPLAY ULTRA-RAPIDE (LAZY-MOUNT + SON MUSIQUE ACTIVABLE) ── */}
+        <section
+          ref={videoContainerRef}
+          className="bg-white rounded-3xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4"
+        >
+          <div className="text-center space-y-1.5">
+            <span className="inline-block text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-200/60">
+              Démonstration en Direct
+            </span>
+            <h2 className="text-xl sm:text-2xl font-black text-slate-950">
+              Découvrez la Console R36S en Action
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600">
+              Fluidité de l&apos;écran IPS HD, prise en main et qualité des finitions filmées en réel.
+            </p>
+          </div>
+
+          <div className="relative mx-auto max-w-sm aspect-9/16 rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 shadow-md">
+            {shouldLoadVideo ? (
+              <video
+                ref={videoRef}
+                src="/videos/r36s-demo.mp4"
+                poster="/images/r36s/video-poster.jpg"
+                autoPlay
+                muted={isVideoMuted}
+                playsInline
+                loop
+                controls
+                preload="metadata"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <Image
+                src="/images/r36s/video-poster.jpg"
+                alt="Aperçu vidéo Console R36S"
+                fill
+                loading="lazy"
+                sizes="(max-width: 768px) 90vw, 384px"
+                className="object-cover"
+              />
+            )}
+
+            {shouldLoadVideo && (
+              <button
+                type="button"
+                onClick={toggleVideoSound}
+                aria-label={isVideoMuted ? "Activer la musique" : "Couper le son"}
+                className="absolute top-3 right-3 z-10 px-3 py-1.5 rounded-full bg-black/70 hover:bg-black/85 text-white text-xs font-bold backdrop-blur-xs flex items-center gap-1.5 shadow-md transition-all active:scale-95 cursor-pointer"
+              >
+                {isVideoMuted ? (
+                  <>
+                    <VolumeX className="w-3.5 h-3.5 text-amber-300" />
+                    <span>Activer le son</span>
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>Son activé</span>
+                  </>
+                )}
+              </button>
+            )}
+          </div>
+
+          <div className="text-center">
+            <button
+              onClick={scrollToOrder}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold rounded-2xl shadow-sm transition-all active:scale-95 cursor-pointer"
+            >
+              <span>Commander la R36S ({selectedBundle.price.toLocaleString("fr-FR")} FCFA)</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </section>
+
+        {/* ── 9B. MISE EN SITUATION : EN VOYAGE ET DANS LA POCHE ── */}
         <section className="bg-white rounded-3xl p-3 sm:p-5 border border-slate-200/80 shadow-sm space-y-4">
           <div className="relative aspect-square sm:aspect-16/11 w-full rounded-2xl overflow-hidden bg-slate-50 border border-slate-100">
             <Image
               src="/images/r36s/format-poche-voyage.jpg"
               alt="Format poche voyage de la console R36S"
               fill
+              loading="lazy"
               sizes="(max-width: 768px) 100vw, 800px"
               className="object-cover"
             />
