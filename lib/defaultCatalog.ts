@@ -51,7 +51,7 @@ export const DEFAULT_CATALOG: CatalogProduct[] = [
     title: "Console de Jeux Portable R36S™ - Écran IPS 3.5\" HD + 64 Go (+15 000 Jeux Rétro)",
     shortTitle: "Console Portable R36S",
     slug: "r36s",
-    price: 34900,
+    price: 24900,
     accentColor: "#2563EB",
     keywords: [
       "r36s",
@@ -73,7 +73,7 @@ export const DEFAULT_CATALOG: CatalogProduct[] = [
     image: "/images/r36s/hero-r36s-console-portable.jpg",
     headline: "Emportez des milliers de jeux rétro cultes dans votre poche avec écran IPS haute définition 3.5 pouces, 64 Go de stockage et batterie longue durée sans aucun abonnement.",
     bundles: [
-      { name: "Pack Intégral Console Portable R36S™ (Console R36S + Carte 64 Go 15 000+ Jeux)", price: 34900 }
+      { name: "Pack Intégral Console Portable R36S™ (Console R36S + Carte 64 Go 15 000+ Jeux)", price: 24900 }
     ]
   },
   {

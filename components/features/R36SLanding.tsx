@@ -38,8 +38,8 @@ const BUNDLES: BundleOption[] = [
     id: "solo",
     name: "Coffret Console Portable R36S™ (Édition Translucide Rétro)",
     subtitle: "Console R36S écran IPS 3.5\" HD + Carte Haute Vitesse 64 Go (+15 000 Jeux Rétro) + Câble de recharge rapide USB-C + Manuel officiel",
-    price: 34900,
-    originalPrice: 50000,
+    price: 24900,
+    originalPrice: 40000,
     savings: 15100,
     quantity: 1,
     popular: true,
@@ -91,7 +91,7 @@ const CUSTOMER_REVIEWS: CustomerReview[] = [
     date: "Achat vérifié",
     title: "L'écran IPS est sublime et Pokémon tourne à merveille !",
     comment:
-      "La clarté de l'écran m'a bluffé : les couleurs sont nettes, aucun pixel baveux. J'ai replongé dans Pokémon Rouge Feu et Tekken 3 comme quand j'avais 12 ans. Les doubles joysticks analogiques sont ultra-souples et la console ne chauffe pas. Vaut largement ses 34 900 F.",
+      "La clarté de l'écran m'a bluffé : les couleurs sont nettes, aucun pixel baveux. J'ai replongé dans Pokémon Rouge Feu et Tekken 3 comme quand j'avais 12 ans. Les doubles joysticks analogiques sont ultra-souples et la console ne chauffe pas. Vaut largement ses 24 900 F.",
     verified: true,
   },
   {
@@ -149,7 +149,7 @@ const FAQS_DATA = [
   },
   {
     q: "Comment se déroulent la livraison et le test au Bénin ?",
-    a: "La livraison se fait en 24h à Cotonou, Abomey-Calavi et Porto-Novo. Vous allumez la console devant le livreur, vous testez les boutons et l'écran, puis vous réglez les 34 900 FCFA en espèces en toute sécurité.",
+    a: "La livraison se fait en 24h à Cotonou, Abomey-Calavi et Porto-Novo. Vous allumez la console devant le livreur, vous testez les boutons et l'écran, puis vous réglez les 24 900 FCFA en espèces en toute sécurité.",
   },
 ];
 
@@ -570,7 +570,7 @@ export default function R36SLanding({ slug = "r36s" }: { slug?: string }) {
                 <tr>
                   <td className="py-3 px-2 sm:px-4 font-medium text-slate-900">Prix total</td>
                   <td className="py-3 px-2 sm:px-4 font-bold text-emerald-700 bg-blue-50/40">
-                    34 900 FCFA (Tout inclus)
+                    24 900 FCFA (Tout inclus)
                   </td>
                   <td className="py-3 px-2 sm:px-4 text-slate-500">
                     Achats intégrés continus
@@ -643,14 +643,14 @@ export default function R36SLanding({ slug = "r36s" }: { slug?: string }) {
           </h2>
 
           <p className="text-sm sm:text-base text-slate-200 max-w-xl mx-auto leading-relaxed">
-            La console portable R36S avec écran IPS HD, carte 64 Go et plus de 15 000 jeux pour seulement <strong>34 900 FCFA</strong>.
+            La console portable R36S avec écran IPS HD, carte 64 Go et plus de 15 000 jeux pour seulement <strong>24 900 FCFA</strong>.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <div className="text-2xl sm:text-3xl font-black text-amber-300">
-              34 900 FCFA{" "}
+              24 900 FCFA{" "}
               <span className="text-sm font-normal text-white/60 line-through">
-                50 000 FCFA
+                40 000 FCFA
               </span>
             </div>
 
