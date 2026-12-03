@@ -125,12 +125,14 @@ Le système Isivente capture automatiquement ces coordonnées dès 8 chiffres sa
 
 ## 🏦 6. Protocole « Zéro Visiteur Perdu » (Capitalisation & Retargeting)
 
-Chaque visiteur amené sur `isivente.com` a été payé en budget publicitaire : il constitue un actif financier à conserver à 100 %.
+> **⚠️ URL DE PRODUCTION OFFICIELLE (OBLIGATOIRE)** : Le domaine actif en production est **`https://isivente.vercel.app`** (ex: `https://isivente.vercel.app/p/r36s`). Ne JAMAIS donner `isivente.com` (domaine non résolu) et **toujours vérifier toute URL en `HTTP 200 OK` avant de la fournir pour une campagne publicitaire**.
+
+Chaque visiteur amené sur `isivente.vercel.app` a été payé en budget publicitaire : il constitue un actif financier à conserver à 100 %.
 
 1. **Coffre-fort Meta Pixel & CAPI (Conservation 180 jours)** :
    - Tous les visiteurs sont automatiquement enregistrés par le Pixel (`2150878529184686`) + CAPI dès l'arrivée sur la page.
    - Créer et maintenir dans Ads Manager les 3 Audiences Personnalisées permanentes :
-     - `Visiteurs isivente.com (180 jours)`
+     - `Visiteurs isivente.vercel.app (180 jours)`
      - `Vues Produit / ViewContent (30 jours)`
      - `Paniers / AddToCart & InitiateCheckout (30 jours)`
    - Utiliser ces audiences pour des campagnes de **Retargeting** (re-présenter l'offre ou lancer un nouveau produit à moindre coût).

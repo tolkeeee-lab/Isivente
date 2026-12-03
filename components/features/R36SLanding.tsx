@@ -16,6 +16,7 @@ import {
   Award,
   Volume2,
   VolumeX,
+  MessageCircle,
 } from "lucide-react";
 import { saveNewOrder } from "@/lib/ordersStorage";
 import { usePagePresence } from "@/hooks/usePagePresence";
@@ -24,6 +25,7 @@ import { useUTM } from "@/lib/utm";
 import { detectBeninCity } from "@/lib/cityUtils";
 import UmeiStyleOrderSection, { BundleOption } from "@/components/features/UmeiStyleOrderSection";
 import StickyMobileCtaBar from "@/components/features/StickyMobileCtaBar";
+import ExitIntentModal from "@/components/features/ExitIntentModal";
 import { trackViewContent, trackAddToCart, trackInitiateCheckout } from "@/lib/metaPixel";
 
 const BUNDLES: BundleOption[] = [
@@ -484,6 +486,31 @@ export default function R36SLanding({ slug = "r36s" }: { slug?: string }) {
             onSubmit={handleOrderSubmit}
             isSubmitting={isSubmitting}
           />
+          <div className="mt-3 text-center space-y-1.5">
+            <p className="text-[11px] font-medium text-slate-500">
+              Vous préférez commander ou poser une question directement ?
+            </p>
+            <a
+              href={`https://wa.me/2290192901817?text=${encodeURIComponent(
+                "Bonjour Isivente ! Je souhaite commander la Console Portable R36S (+15 000 Jeux, Carte 64 Go) à 24 900 FCFA (paiement à la livraison)."
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                recordInteraction();
+                trackAddToCart({
+                  content_name: selectedBundle.name,
+                  content_ids: [slug],
+                  value: selectedBundle.price,
+                  currency: "XOF",
+                });
+              }}
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#16A34A] hover:bg-[#15803d] text-white font-semibold text-sm shadow-xs transition-colors"
+            >
+              <MessageCircle className="w-4 h-4 stroke-[2]" />
+              <span>Commander par WhatsApp (1 clic)</span>
+            </a>
+          </div>
         </div>
 
         {/* ── 8. GRILLE DES 4 BÉNÉFICES MAJEURS ── */}
@@ -874,6 +901,9 @@ export default function R36SLanding({ slug = "r36s" }: { slug?: string }) {
         accentColor="#2563EB"
         buttonText="Commander"
       />
+
+      {/* ── 16. FILET D'ABANDON WHATSAPP (PILIER 7) ── */}
+      <ExitIntentModal slug={slug} />
     </div>
   );
 }
