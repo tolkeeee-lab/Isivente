@@ -157,6 +157,10 @@ const SLUG_TO_CANONICAL: Record<string, string> = {
   "poele-inox": "poele-titane",
   "poele-30cm": "poele-titane",
   "poele-forgee": "poele-titane",
+  "anti-cellulite": "anti-cellulite",
+  "masseur-anti-cellulite": "anti-cellulite",
+  "appareil-anti-cellulite": "anti-cellulite",
+  "ventouse-anti-cellulite": "anti-cellulite",
 };
 
 const STANDALONE_LANDINGS = new Set([
@@ -168,6 +172,7 @@ const STANDALONE_LANDINGS = new Set([
   "coussin-masseur",
   "masseur-genou",
   "poele-titane",
+  "anti-cellulite",
 ]);
 
 export function generateStaticParams() {

@@ -19,6 +19,35 @@ export interface CatalogProduct {
 
 export const DEFAULT_CATALOG: CatalogProduct[] = [
   {
+    id: "anti-cellulite-default",
+    title: "Appareil de Massage Anti-Cellulite Pro™ - Aspiration & Chaleur Infrarouge (9 Niveaux + 10 Billes Magnétiques)",
+    shortTitle: "Appareil Anti-Cellulite Pro",
+    slug: "anti-cellulite",
+    price: 19900,
+    accentColor: "#B45309",
+    keywords: [
+      "anti-cellulite",
+      "anti cellulite",
+      "cellulite",
+      "ventouse",
+      "aspiration",
+      "peau d'orange",
+      "minceur",
+      "raffermir",
+      "ventre",
+      "cuisses",
+      "hanches",
+      "scraping",
+      "billes magnetiques",
+    ],
+    image_url: "/images/anti-cellulite/hero-anti-cellulite.jpg",
+    image: "/images/anti-cellulite/hero-anti-cellulite.jpg",
+    headline: "Raffermissez et lissez visiblement votre peau à domicile grâce au massage 2-en-1 par aspiration (pression négative) et chaleur infrarouge réglable sur 9 niveaux.",
+    bundles: [
+      { name: "Coffret Complet Appareil Anti-Cellulite Pro™ (Appareil 9 Niveaux + Câble USB-C + Manuel)", price: 19900 }
+    ]
+  },
+  {
     id: "moustiquaire-porte-default",
     title: "Moustiquaire de Porte Magnétique Automatique™ - Fermeture Aimantée Mains Libres (Sans Perçage)",
     shortTitle: "Moustiquaire de Porte Magnétique",
