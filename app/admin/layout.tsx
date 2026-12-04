@@ -254,18 +254,18 @@ export default function AdminLayout({
       <div className="px-4 pt-4">
         <Link
           href="/admin/landings"
-          className="w-full h-9 inline-flex items-center justify-center gap-2 px-3 rounded-[8px] bg-[#171717] hover:bg-[#262626] text-white text-[13px] font-medium transition-colors duration-150"
+          className="w-full h-9 inline-flex items-center justify-center gap-2 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-[13px] font-medium shadow-xs transition-colors duration-150"
         >
-          <Plus className="w-4 h-4 stroke-[1.5]" />
+          <Plus className="w-4 h-4 stroke-[1.75]" />
           <span>Nouvelle page produit</span>
         </Link>
       </div>
 
-      {/* Groupes de navigation : 24px au-dessus du titre, 8px en-dessous, lignes 36px */}
-      <nav className="flex-1 overflow-y-auto px-4 pb-4">
+      {/* Groupes de navigation */}
+      <nav className="flex-1 overflow-y-auto px-3 pb-4">
         {navGroups.map((group) => (
           <div key={group.title} className="mt-6">
-            <div className="px-2.5 mb-2 text-[12px] font-normal text-[#737373]">
+            <div className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400">
               {group.title}
             </div>
             <div className="space-y-1">
@@ -276,15 +276,15 @@ export default function AdminLayout({
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`h-9 flex items-center gap-2.5 px-2.5 rounded-[8px] text-[14px] transition-colors duration-150 ${
+                    className={`h-9 flex items-center gap-2.5 px-3 rounded-xl text-[13.5px] transition-colors duration-150 ${
                       isActive
-                        ? "bg-[#f4f4f5] text-[#171717] font-medium"
-                        : "text-[#525252] hover:text-[#171717] hover:bg-[#f4f4f5]/60 font-normal"
+                        ? "bg-slate-100 text-slate-950 font-semibold"
+                        : "text-slate-600 hover:text-slate-950 hover:bg-slate-50 font-medium"
                     }`}
                   >
                     <Icon
-                      className={`w-4 h-4 shrink-0 stroke-[1.5] ${
-                        isActive ? "text-[#171717]" : "text-[#737373]"
+                      className={`w-4 h-4 shrink-0 stroke-[1.75] ${
+                        isActive ? "text-slate-950" : "text-slate-400"
                       }`}
                     />
                     <span className="truncate">{item.label}</span>
@@ -337,9 +337,9 @@ export default function AdminLayout({
   );
 
   return (
-    <div className="min-h-screen bg-[#fafafa] text-[#171717] font-sans antialiased flex">
+    <div className="min-h-screen bg-[#F7F8FA] text-slate-950 font-sans antialiased flex">
       {/* Sidebar desktop 256px */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 bg-white border-r border-black/[0.08] z-40">
+      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 bg-white border-r border-slate-200/80 z-40">
         {renderSidebarContent()}
       </aside>
 
@@ -397,7 +397,7 @@ export default function AdminLayout({
             </Link>
           </div>
 
-          <div className="border-t border-black/[0.06] px-4 py-2 overflow-x-auto scrollbar-none flex items-center gap-1.5">
+          <div className="border-t border-slate-100 px-4 py-2 overflow-x-auto scrollbar-none flex items-center gap-1.5">
             {allNavItems.map((item) => {
               const isActive = item.matcher(pathname);
               const Icon = item.icon;
@@ -405,13 +405,13 @@ export default function AdminLayout({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-[8px] text-[13px] transition-colors duration-150 shrink-0 whitespace-nowrap ${
+                  className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-full text-[12.5px] transition-colors duration-150 shrink-0 whitespace-nowrap ${
                     isActive
-                      ? "bg-[#171717] text-white font-medium"
-                      : "text-[#525252] hover:text-[#171717] bg-[#f4f4f5] font-normal"
+                      ? "bg-slate-950 text-white font-medium shadow-xs"
+                      : "text-slate-600 hover:text-slate-950 bg-slate-100/80 font-medium"
                   }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0 stroke-[1.5]" />
+                  <Icon className="w-3.5 h-3.5 shrink-0 stroke-[1.75]" />
                   <span>{item.label}</span>
                 </Link>
               );

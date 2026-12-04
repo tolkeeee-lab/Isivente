@@ -607,16 +607,16 @@ export default function OrdersPage() {
   return (
     <div className="space-y-6 animate-[staggerFadeUp_240ms_cubic-bezier(0.16,1,0.3,1)_both]">
 
-      {/* ── HEADER PAGE & ACTIONS GLOBALES ── */}
-      <div className="card-figma p-4 sm:p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      {/* ── HEADER PAGE & ACTIONS GLOBALES (Oxtra) ── */}
+      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 sm:p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="min-w-0 w-full sm:w-auto">
-          <div className="text-[11px] font-semibold tracking-[0.06em] text-slate-400 mb-1 flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#525252]" />
+          <div className="text-[11px] font-medium uppercase tracking-[0.06em] text-slate-400 mb-1 flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-slate-500" />
             <span>Pilotage Commercial & Dispatch</span>
           </div>
-          <h1 className="font-display font-bold text-xl sm:text-2xl text-slate-900 flex items-center gap-2.5 flex-wrap">
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-950 flex items-center gap-2.5 flex-wrap">
             <span>Gestion des Commandes</span>
-            <span className="bg-slate-100 text-slate-700 text-xs font-mono font-bold px-2.5 py-0.5 rounded-full border border-black/[0.08] shrink-0">
+            <span className="bg-slate-100 text-slate-700 text-xs font-mono tabular-nums font-medium px-2.5 py-0.5 rounded-full border border-slate-200/80 shrink-0">
               {orders.length} total
             </span>
           </h1>
@@ -629,7 +629,7 @@ export default function OrdersPage() {
           <button
             type="button"
             onClick={() => setShowManualModal(true)}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-[#14281D] hover:bg-[#1E3A2B] text-white px-3.5 py-2.5 rounded-xl text-xs font-semibold shadow-xs transition-colors duration-150 duration-150 active:scale-[0.97] cursor-pointer"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-slate-950 hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl text-xs font-medium shadow-[0_1px_2px_rgba(15,23,42,0.08)] transition-colors duration-150 active:scale-[0.98] cursor-pointer"
             title="Ajouter une commande reçue par WhatsApp ou appel téléphonique"
           >
             <Plus className="w-3.5 h-3.5" />
@@ -640,30 +640,30 @@ export default function OrdersPage() {
             type="button"
             onClick={() => fetchOrders()}
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 border border-black/[0.08] text-slate-700 px-3.5 py-2.5 rounded-xl text-xs font-semibold shadow-xs transition-colors duration-150 duration-150 active:scale-[0.97] cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 border border-slate-200/80 text-slate-700 px-3.5 py-2.5 rounded-xl text-xs font-medium shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors duration-150 active:scale-[0.98] cursor-pointer shrink-0"
           >
-            <RefreshCw className={`w-3.5 h-3.5 stroke-[2] ${loading ? 'animate-spin text-[#171717]' : 'text-slate-500'}`} />
+            <RefreshCw className={`w-3.5 h-3.5 stroke-[1.75] ${loading ? 'animate-spin text-slate-900' : 'text-slate-500'}`} />
             <span>Actualiser</span>
           </button>
         </div>
       </div>
 
       {/* ── SÉLECTEUR DE VUE PRINCIPAL : TABLEAU DE TRIAGE DÉDIÉ vs FLUX GÉNÉRAL ── */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-2 rounded-2xl border border-black/[0.08] shadow-xs">
-        <div className="flex flex-col sm:flex-row p-1 bg-slate-100/80 rounded-xl gap-1 w-full sm:w-auto">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-2 rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+        <div className="flex flex-col sm:flex-row p-1 bg-slate-100 rounded-xl gap-1 w-full sm:w-auto">
           <button
             type="button"
             onClick={() => setViewMode("triage")}
-            className={`px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition-colors duration-150 duration-150 flex items-center justify-between sm:justify-center gap-2 ${viewMode === "triage"
-                ? "bg-white text-slate-950 shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+            className={`px-3 sm:px-4 py-2 rounded-lg text-xs font-medium transition-colors duration-150 flex items-center justify-between sm:justify-center gap-2 cursor-pointer ${viewMode === "triage"
+                ? "bg-white text-slate-950 shadow-[0_1px_2px_rgba(15,23,42,0.06)]"
+                : "text-slate-500 hover:text-slate-900"
               }`}
           >
             <div className="flex items-center gap-2 truncate">
-              <Layers className="w-3.5 h-3.5 text-[#171717] shrink-0" />
+              <Layers className="w-3.5 h-3.5 text-slate-700 shrink-0" />
               <span className="truncate">Triage & Suivi Commercial</span>
             </div>
-            <span className="bg-[#f4f4f5] text-[#171717] text-[10.5px] font-mono px-2 py-0.5 rounded-full font-bold shrink-0">
+            <span className="bg-slate-100 text-slate-700 text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-full font-medium shrink-0">
               {totalTriageCount}
             </span>
           </button>
@@ -671,16 +671,16 @@ export default function OrdersPage() {
           <button
             type="button"
             onClick={() => setViewMode("logistics")}
-            className={`px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition-colors duration-150 duration-150 flex items-center justify-between sm:justify-center gap-2 ${viewMode === "logistics"
-                ? "bg-white text-slate-950 shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+            className={`px-3 sm:px-4 py-2 rounded-lg text-xs font-medium transition-colors duration-150 flex items-center justify-between sm:justify-center gap-2 cursor-pointer ${viewMode === "logistics"
+                ? "bg-white text-slate-950 shadow-[0_1px_2px_rgba(15,23,42,0.06)]"
+                : "text-slate-500 hover:text-slate-900"
               }`}
           >
             <div className="flex items-center gap-2 truncate">
               <Truck className="w-3.5 h-3.5 text-slate-500 shrink-0" />
               <span className="truncate">Flux Logistique Global</span>
             </div>
-            <span className="bg-slate-200 text-slate-700 text-[10.5px] font-mono px-2 py-0.5 rounded-full font-bold shrink-0">
+            <span className="bg-slate-200/70 text-slate-700 text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-full font-medium shrink-0">
               {orders.length}
             </span>
           </button>
@@ -690,7 +690,7 @@ export default function OrdersPage() {
         <button
           type="button"
           onClick={() => exportToCSV(viewMode === "triage" ? [...confirmedOrders, ...reservedOrders, ...postponedOrders] : filteredOrders)}
-          className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-black/[0.08] text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors duration-150 shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200/80 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors duration-150 shrink-0 cursor-pointer"
         >
           <Download className="w-3.5 h-3.5 text-slate-500" />
           <span>Exporter CSV</span>
@@ -704,32 +704,34 @@ export default function OrdersPage() {
       {viewMode === "triage" && (
         <div className="space-y-6">
 
-          {/* 4 CARTES STATISTIQUES EN HAUT DU TABLEAU DE TRIAGE */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {/* 4 CARTES STATISTIQUES EN HAUT DU TABLEAU DE TRIAGE (Oxtra) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
 
             {/* Carte Nouvelles Reçues (À Traiter) */}
             <div
               onClick={() => setTriageFilter("pending")}
-              className={`card-figma p-4 cursor-pointer transition-colors duration-150 border border-black/[0.08] hover:border-black/[0.16] ${triageFilter === "pending" ? "border-[#14281D] bg-[#f4f4f5]/60" : ""
-                } ${pendingOrders.length > 0 ? "ring-1 ring-blue-400/30" : ""}`}
+              className={`bg-white rounded-2xl p-4 sm:p-5 cursor-pointer transition-colors duration-150 border shadow-[0_1px_2px_rgba(15,23,42,0.04)] ${triageFilter === "pending"
+                  ? "border-slate-950 bg-slate-50/70"
+                  : "border-slate-200/80 hover:border-slate-300"
+                }`}
             >
               <div className="flex justify-between items-start gap-2">
                 <div className="min-w-0">
-                  <div className="text-[11px] font-bold text-[#171717] flex items-center gap-1.5 truncate">
-                    {pendingOrders.length > 0 && <span className="w-2 h-2 rounded-full bg-[#14281D] shrink-0" />}
-                    <Package className="w-3.5 h-3.5 shrink-0" />
+                  <div className="text-[12px] font-medium text-slate-600 flex items-center gap-1.5 truncate">
+                    {pendingOrders.length > 0 && <span className="w-2 h-2 rounded-full bg-indigo-500 shrink-0" />}
+                    <Package className="w-3.5 h-3.5 shrink-0 text-slate-500" />
                     <span className="truncate">Nouvelles Reçues</span>
                   </div>
-                  <div className="text-2xl font-bold font-mono text-slate-900 mt-1">
+                  <div className="text-2xl font-semibold font-mono tabular-nums tracking-tight text-slate-950 mt-1.5">
                     {pendingOrders.length}
                   </div>
                 </div>
-                <span className={`text-xs font-mono font-bold px-2 py-1 rounded-lg shrink-0 ${pendingOrders.length > 0 ? "bg-[#14281D] text-white shadow-xs" : "bg-[#f4f4f5] text-[#171717]"
+                <span className={`text-xs font-mono tabular-nums font-medium px-2.5 py-1 rounded-full shrink-0 ${pendingOrders.length > 0 ? "bg-slate-950 text-white" : "bg-slate-100 text-slate-700"
                   }`}>
                   {fmt(totalPendingAmount)} F
                 </span>
               </div>
-              <p className="text-[11.5px] text-slate-500 mt-2">
+              <p className="text-[12px] text-slate-500 mt-2.5">
                 Commandes passées sur le site en attente de confirmation.
               </p>
             </div>
@@ -737,24 +739,26 @@ export default function OrdersPage() {
             {/* Carte Validées */}
             <div
               onClick={() => setTriageFilter("confirmed")}
-              className={`card-figma p-4 cursor-pointer transition-colors duration-150 border border-black/[0.08] hover:border-black/[0.16] ${triageFilter === "confirmed" ? "border-[#14281D] bg-[#f4f4f5]/60" : ""
+              className={`bg-white rounded-2xl p-4 sm:p-5 cursor-pointer transition-colors duration-150 border shadow-[0_1px_2px_rgba(15,23,42,0.04)] ${triageFilter === "confirmed"
+                  ? "border-slate-950 bg-slate-50/70"
+                  : "border-slate-200/80 hover:border-slate-300"
                 }`}
             >
               <div className="flex justify-between items-start gap-2">
                 <div className="min-w-0">
-                  <div className="text-[11px] font-bold text-emerald-700 flex items-center gap-1.5 truncate">
+                  <div className="text-[12px] font-medium text-emerald-700 flex items-center gap-1.5 truncate">
                     <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                     <span className="truncate">Commandes Validées</span>
                   </div>
-                  <div className="text-2xl font-bold font-mono text-slate-900 mt-1">
+                  <div className="text-2xl font-semibold font-mono tabular-nums tracking-tight text-slate-950 mt-1.5">
                     {confirmedOrders.length}
                   </div>
                 </div>
-                <span className="text-xs font-mono font-bold px-2 py-1 rounded-lg bg-emerald-100 text-emerald-800 shrink-0">
+                <span className="text-xs font-mono tabular-nums font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70 shrink-0">
                   {fmt(totalConfirmedAmount)} F
                 </span>
               </div>
-              <p className="text-[11.5px] text-slate-500 mt-2">
+              <p className="text-[12px] text-slate-500 mt-2.5">
                 Clients confirmés, prêts pour remise aux livreurs.
               </p>
             </div>
@@ -762,24 +766,26 @@ export default function OrdersPage() {
             {/* Carte Réservations */}
             <div
               onClick={() => setTriageFilter("reserved")}
-              className={`card-figma p-4 cursor-pointer transition-colors duration-150 border border-black/[0.08] hover:border-black/[0.16] ${triageFilter === "reserved" ? "border-[#14281D] bg-[#f4f4f5]/60" : ""
+              className={`bg-white rounded-2xl p-4 sm:p-5 cursor-pointer transition-colors duration-150 border shadow-[0_1px_2px_rgba(15,23,42,0.04)] ${triageFilter === "reserved"
+                  ? "border-slate-950 bg-slate-50/70"
+                  : "border-slate-200/80 hover:border-slate-300"
                 }`}
             >
               <div className="flex justify-between items-start gap-2">
                 <div className="min-w-0">
-                  <div className="text-[11px] font-bold text-[#525252] flex items-center gap-1.5 truncate">
-                    <Bookmark className="w-3.5 h-3.5 shrink-0" />
+                  <div className="text-[12px] font-medium text-slate-600 flex items-center gap-1.5 truncate">
+                    <Bookmark className="w-3.5 h-3.5 shrink-0 text-slate-500" />
                     <span className="truncate">Réservations en cours</span>
                   </div>
-                  <div className="text-2xl font-bold font-mono text-slate-900 mt-1">
+                  <div className="text-2xl font-semibold font-mono tabular-nums tracking-tight text-slate-950 mt-1.5">
                     {reservedOrders.length}
                   </div>
                 </div>
-                <span className="text-xs font-mono font-bold px-2 py-1 rounded-lg bg-[#f4f4f5] text-[#525252] shrink-0">
+                <span className="text-xs font-mono tabular-nums font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 shrink-0">
                   {fmt(totalReservedAmount)} F
                 </span>
               </div>
-              <p className="text-[11.5px] text-slate-500 mt-2">
+              <p className="text-[12px] text-slate-500 mt-2.5">
                 Colis mis de côté pour la paie ou une date ultérieure.
               </p>
             </div>
@@ -787,24 +793,26 @@ export default function OrdersPage() {
             {/* Carte Mises à plus tard */}
             <div
               onClick={() => setTriageFilter("postponed")}
-              className={`card-figma p-4 cursor-pointer transition-colors duration-150 border border-black/[0.08] hover:border-black/[0.16] ${triageFilter === "postponed" ? "border-[#14281D] bg-[#f4f4f5]/60" : ""
+              className={`bg-white rounded-2xl p-4 sm:p-5 cursor-pointer transition-colors duration-150 border shadow-[0_1px_2px_rgba(15,23,42,0.04)] ${triageFilter === "postponed"
+                  ? "border-slate-950 bg-slate-50/70"
+                  : "border-slate-200/80 hover:border-slate-300"
                 }`}
             >
               <div className="flex justify-between items-start gap-2">
                 <div className="min-w-0">
-                  <div className="text-[11px] font-bold text-[#171717] flex items-center gap-1.5 truncate">
-                    <CalendarClock className="w-3.5 h-3.5 shrink-0" />
+                  <div className="text-[12px] font-medium text-slate-600 flex items-center gap-1.5 truncate">
+                    <CalendarClock className="w-3.5 h-3.5 shrink-0 text-slate-500" />
                     <span className="truncate">Mises à plus tard</span>
                   </div>
-                  <div className="text-2xl font-bold font-mono text-slate-900 mt-1">
+                  <div className="text-2xl font-semibold font-mono tabular-nums tracking-tight text-slate-950 mt-1.5">
                     {postponedOrders.length}
                   </div>
                 </div>
-                <span className="text-xs font-mono font-bold px-2 py-1 rounded-lg bg-[#f4f4f5] text-[#171717] shrink-0">
+                <span className="text-xs font-mono tabular-nums font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 shrink-0">
                   {fmt(totalPostponedAmount)} F
                 </span>
               </div>
-              <p className="text-[11.5px] text-slate-500 mt-2">
+              <p className="text-[12px] text-slate-500 mt-2.5">
                 Clients ayant demandé un rappel ou actuellement injoignables.
               </p>
             </div>
@@ -812,17 +820,17 @@ export default function OrdersPage() {
           </div>
 
           {/* SÉLECTEUR D'AFFICHAGE RAPIDE DES SECTIONS DU TABLEAU À PART */}
-          <div className="card-figma p-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-slate-50/50">
+          <div className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2 overflow-hidden">
-              <span className="text-[11px] font-bold text-slate-500 hidden sm:flex items-center gap-1.5 shrink-0">
-                <Filter className="w-3.5 h-3.5 text-[#171717]" />
+              <span className="text-[11px] font-medium text-slate-500 hidden sm:flex items-center gap-1.5 shrink-0">
+                <Filter className="w-3.5 h-3.5 text-slate-500" />
                 <span>Affichage :</span>
               </span>
-              <div className="flex p-0.5 bg-slate-200/70 rounded-xl overflow-x-auto scrollbar-none max-w-full">
+              <div className="flex p-0.5 bg-slate-100 rounded-xl overflow-x-auto scrollbar-none max-w-full">
                 <button
                   type="button"
                   onClick={() => setTriageFilter("all")}
-                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${triageFilter === "all" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
+                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${triageFilter === "all" ? "bg-white text-slate-950 shadow-[0_1px_2px_rgba(15,23,42,0.06)]" : "text-slate-600 hover:text-slate-950"
                     }`}
                 >
                   Toutes ({totalTriageCount})
@@ -830,15 +838,15 @@ export default function OrdersPage() {
                 <button
                   type="button"
                   onClick={() => setTriageFilter("pending")}
-                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${triageFilter === "pending" ? "bg-[#14281D] text-white shadow-xs" : "text-slate-600 hover:text-[#171717]"
+                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${triageFilter === "pending" ? "bg-slate-950 text-white shadow-xs" : "text-slate-600 hover:text-slate-950"
                     }`}
                 >
-                  🚨 Nouvelles ({pendingOrders.length})
+                  Nouvelles ({pendingOrders.length})
                 </button>
                 <button
                   type="button"
                   onClick={() => setTriageFilter("confirmed")}
-                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${triageFilter === "confirmed" ? "bg-emerald-600 text-white shadow-xs" : "text-slate-600 hover:text-emerald-700"
+                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${triageFilter === "confirmed" ? "bg-emerald-600 text-white shadow-xs" : "text-slate-600 hover:text-emerald-700"
                     }`}
                 >
                   1. Validées ({confirmedOrders.length})
@@ -846,7 +854,7 @@ export default function OrdersPage() {
                 <button
                   type="button"
                   onClick={() => setTriageFilter("reserved")}
-                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${triageFilter === "reserved" ? "bg-[#171717] text-white shadow-xs" : "text-slate-600 hover:text-[#525252]"
+                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${triageFilter === "reserved" ? "bg-slate-950 text-white shadow-xs" : "text-slate-600 hover:text-slate-950"
                     }`}
                 >
                   2. Réservations ({reservedOrders.length})
@@ -854,7 +862,7 @@ export default function OrdersPage() {
                 <button
                   type="button"
                   onClick={() => setTriageFilter("postponed")}
-                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${triageFilter === "postponed" ? "bg-[#14281D] text-white shadow-xs" : "text-slate-600 hover:text-[#171717]"
+                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${triageFilter === "postponed" ? "bg-slate-950 text-white shadow-xs" : "text-slate-600 hover:text-slate-950"
                     }`}
                 >
                   3. Plus tard ({postponedOrders.length})
@@ -862,8 +870,8 @@ export default function OrdersPage() {
               </div>
             </div>
 
-            <div className="text-[11px] text-slate-500 font-medium">
-              Chaque section dispose ci-dessous de ses propres filtres autonomes (recherche, ville, date, produit).
+            <div className="text-[11px] text-slate-500">
+              Filtres autonomes par section (recherche, ville, produit).
             </div>
           </div>
 
@@ -871,30 +879,30 @@ export default function OrdersPage() {
               SECTION 0 DU TABLEAU : LES NOUVELLES COMMANDES DU SITE (À CONFIRMER)
              ═══════════════════════════════════════════════════════════ */}
           {(triageFilter === "all" || triageFilter === "pending") && pendingOrders.length > 0 && (
-            <div className="card-figma overflow-hidden border-black/[0.08] shadow-sm ring-1 ring-blue-400/20">
+            <div className="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
 
               {/* En-tête de la section À Confirmer */}
-              <div className="bg-[#fafafa] px-5 py-3.5 border-b border-black/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="bg-slate-50/70 px-5 py-3.5 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-[#14281D] text-white flex items-center justify-center font-bold text-xs shadow-xs">
+                  <div className="w-7 h-7 rounded-xl bg-slate-950 text-white flex items-center justify-center font-medium text-xs">
                     <Package className="w-4 h-4" />
                   </div>
                   <div>
-                    <h2 className="font-display font-bold text-sm text-blue-950 flex items-center gap-2">
-                      <span>Section 0 • Nouvelles Commandes Reçues (À Traiter)</span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#e5e5e5] text-[#171717] font-bold">
+                    <h2 className="font-semibold text-sm text-slate-950 flex items-center gap-2">
+                      <span>Section 0 · Nouvelles Commandes Reçues</span>
+                      <span className="text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70">
                         Action requise
                       </span>
                     </h2>
-                    <p className="text-[11px] text-[#171717]">
+                    <p className="text-[11.5px] text-slate-500">
                       Commandes passées sur le site en attente de confirmation client avant expédition.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2 self-end sm:self-auto">
-                  <span className="text-xs font-mono font-bold bg-white text-[#171717] px-3 py-1 rounded-lg border border-black/[0.08] shadow-xs">
-                    {filteredPendingOrders.length} affichée{filteredPendingOrders.length > 1 ? "s" : ""} / {pendingOrders.length} • {fmt(filteredPendingOrders.reduce((a, o) => a + (o.total_amount || 0), 0))} F
+                  <span className="text-xs font-mono tabular-nums font-medium bg-white text-slate-800 px-3 py-1 rounded-full border border-slate-200/80">
+                    {filteredPendingOrders.length} affichée{filteredPendingOrders.length > 1 ? "s" : ""} / {pendingOrders.length} · {fmt(filteredPendingOrders.reduce((a, o) => a + (o.total_amount || 0), 0))} F
                   </span>
                 </div>
               </div>

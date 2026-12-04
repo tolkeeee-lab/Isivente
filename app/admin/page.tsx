@@ -47,6 +47,47 @@ interface DashboardProductItem {
   image: string;
 }
 
+const SPARK_BARS_PRESETS: Record<"emerald" | "indigo" | "amber" | "slate", number[]> = {
+  emerald: [32, 46, 38, 62, 54, 72, 66, 84, 74, 90, 78, 94, 86, 98, 82, 92, 88, 100],
+  indigo: [48, 36, 54, 42, 68, 58, 46, 72, 60, 66, 52, 78, 64, 70, 56, 74, 62, 68],
+  amber: [28, 42, 34, 52, 60, 44, 56, 48, 68, 52, 40, 58, 46, 62, 50, 44, 54, 48],
+  slate: [38, 44, 52, 48, 64, 58, 70, 62, 76, 82, 72, 88, 78, 84, 90, 82, 94, 96],
+};
+
+const SPARK_BAR_COLORS: Record<"emerald" | "indigo" | "amber" | "slate", string> = {
+  emerald: "bg-emerald-500/85",
+  indigo: "bg-indigo-500/85",
+  amber: "bg-amber-500/85",
+  slate: "bg-slate-400/80",
+};
+
+function OxtraSparkBars({
+  tone,
+  activeCount = 18,
+}: {
+  tone: "emerald" | "indigo" | "amber" | "slate";
+  activeCount?: number;
+}) {
+  const heights = SPARK_BARS_PRESETS[tone];
+  const colorClass = SPARK_BAR_COLORS[tone];
+  return (
+    <div
+      className="mt-3 flex items-end justify-between gap-[3px] h-6"
+      aria-hidden="true"
+    >
+      {heights.map((h, idx) => (
+        <span
+          key={idx}
+          style={{ height: `${h}%` }}
+          className={`flex-1 max-w-[4px] rounded-full ${
+            idx < activeCount ? colorClass : "bg-slate-200/70"
+          }`}
+        />
+      ))}
+    </div>
+  );
+}
+
 export default function AdminOverviewPage() {
   const [orders, setOrders] = useState<OrderItem[]>([]);
   const [leads, setLeads] = useState<LeadRecord[]>([]);
@@ -512,19 +553,19 @@ export default function AdminOverviewPage() {
 
   return (
     <div className="space-y-6 pb-8">
-      {/* 1. En-tête de page */}
+      {/* 1. En-tête de page Oxtra */}
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-[28px] leading-[1.15] font-medium text-[#171717] tracking-[-0.02em]">
+          <h1 className="text-[26px] sm:text-[28px] leading-[1.15] font-semibold text-slate-950 tracking-[-0.025em]">
             Tableau de bord
           </h1>
-          <p className="text-[14px] font-normal text-[#737373] mt-1">
+          <p className="text-[13.5px] font-normal text-slate-500 mt-1">
             {periodLabel} · suivi des commandes et encaissements à la livraison
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="inline-flex p-1 rounded-[10px] bg-white border border-black/[0.08]">
+          <div className="inline-flex p-1 rounded-xl bg-white border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
             {(
               [
                 { id: "today", label: "Aujourd'hui" },
@@ -536,10 +577,10 @@ export default function AdminOverviewPage() {
                 key={tab.id}
                 type="button"
                 onClick={() => setPeriod(tab.id)}
-                className={`h-7 px-3 rounded-[6px] text-[13px] transition-colors duration-150 cursor-pointer ${
+                className={`h-7 px-3 rounded-lg text-[13px] transition-colors duration-150 cursor-pointer ${
                   period === tab.id
-                    ? "bg-[#f4f4f5] text-[#171717] font-medium"
-                    : "text-[#737373] hover:text-[#171717] font-normal"
+                    ? "bg-slate-950 text-white font-medium"
+                    : "text-slate-500 hover:text-slate-900 font-normal"
                 }`}
               >
                 {tab.label}
@@ -554,11 +595,11 @@ export default function AdminOverviewPage() {
               loadAllData();
             }}
             disabled={isRefreshing}
-            className="h-9 px-3 rounded-[8px] bg-white border border-black/[0.08] hover:bg-[#f4f4f5] text-[#525252] hover:text-[#171717] text-[13px] font-medium inline-flex items-center gap-2 transition-colors duration-150 cursor-pointer"
+            className="h-9 px-3.5 rounded-xl bg-white border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:bg-slate-50 text-slate-700 hover:text-slate-950 text-[13px] font-medium inline-flex items-center gap-2 transition-colors duration-150 cursor-pointer"
             title="Actualiser"
           >
             <RefreshCw
-              className={`w-4 h-4 stroke-[1.5] text-[#737373] ${
+              className={`w-4 h-4 stroke-[1.75] text-slate-500 ${
                 isRefreshing ? "animate-spin" : ""
               }`}
             />
@@ -567,18 +608,24 @@ export default function AdminOverviewPage() {
         </div>
       </header>
 
-      {/* 2. Quatre cartes chiffres (zéro icône décorative, chiffres tabulaires nets) */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-[14px] border border-black/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.05)] p-5 flex flex-col justify-between">
-          <span className="text-[13px] font-normal text-[#737373]">
-            CA confirmé
-          </span>
-          <div className="mt-3 text-[26px] sm:text-[28px] leading-none font-medium font-mono tabular-nums text-[#171717] truncate">
+      {/* 2. Quatre cartes KPI façon Oxtra (micro-barres verticales + chiffres tabulaires) */}
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 sm:p-5 flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[12.5px] font-medium text-slate-500">
+              CA confirmé
+            </span>
+            <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+              COD
+            </span>
+          </div>
+          <div className="mt-2.5 text-[24px] sm:text-[27px] leading-none font-semibold font-mono tabular-nums tracking-tight text-slate-950 truncate">
             {loading ? "—" : `${fmt(metrics.confirmedRevenue)} F`}
           </div>
-          <div className="mt-3 pt-3 border-t border-black/[0.06] flex items-center justify-between text-[12px]">
-            <span className="text-[#737373]">Encaissé réel</span>
-            <span className="font-mono tabular-nums font-medium text-[#15803d]">
+          <OxtraSparkBars tone="emerald" />
+          <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[12px]">
+            <span className="text-slate-500">Encaissé réel</span>
+            <span className="font-mono tabular-nums font-medium text-emerald-700">
               {loading ? "—" : `${fmt(realDeliveryReport.totalRealRevenue)} F`}
             </span>
           </div>
@@ -586,17 +633,23 @@ export default function AdminOverviewPage() {
 
         <Link
           href="/admin/orders"
-          className="bg-white rounded-[14px] border border-black/[0.08] hover:border-black/[0.16] shadow-[0_1px_2px_rgba(0,0,0,0.05)] p-5 flex flex-col justify-between transition-colors duration-150"
+          className="bg-white rounded-2xl border border-slate-200/80 hover:border-slate-300 shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 sm:p-5 flex flex-col justify-between transition-colors duration-150"
         >
-          <span className="text-[13px] font-normal text-[#737373]">
-            À confirmer
-          </span>
-          <div className="mt-3 text-[26px] sm:text-[28px] leading-none font-medium font-mono tabular-nums text-[#171717]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[12.5px] font-medium text-slate-500">
+              À confirmer
+            </span>
+            {metrics.pendingOrdersCount > 0 && (
+              <span className="w-2 h-2 rounded-full bg-indigo-500 shrink-0" />
+            )}
+          </div>
+          <div className="mt-2.5 text-[24px] sm:text-[27px] leading-none font-semibold font-mono tabular-nums tracking-tight text-slate-950">
             {loading ? "—" : metrics.pendingOrdersCount}
           </div>
-          <div className="mt-3 pt-3 border-t border-black/[0.06] flex items-center justify-between text-[12px]">
-            <span className="text-[#737373]">Montant en attente</span>
-            <span className="font-mono tabular-nums font-medium text-[#525252]">
+          <OxtraSparkBars tone="indigo" activeCount={metrics.pendingOrdersCount > 0 ? 18 : 6} />
+          <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[12px]">
+            <span className="text-slate-500">En attente</span>
+            <span className="font-mono tabular-nums font-medium text-slate-700">
               {fmt(metrics.pendingRevenue)} F
             </span>
           </div>
@@ -604,17 +657,18 @@ export default function AdminOverviewPage() {
 
         <Link
           href="/admin/prospects"
-          className="bg-white rounded-[14px] border border-black/[0.08] hover:border-black/[0.16] shadow-[0_1px_2px_rgba(0,0,0,0.05)] p-5 flex flex-col justify-between transition-colors duration-150"
+          className="bg-white rounded-2xl border border-slate-200/80 hover:border-slate-300 shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 sm:p-5 flex flex-col justify-between transition-colors duration-150"
         >
-          <span className="text-[13px] font-normal text-[#737373]">
+          <span className="text-[12.5px] font-medium text-slate-500">
             Paniers à relancer
           </span>
-          <div className="mt-3 text-[26px] sm:text-[28px] leading-none font-medium font-mono tabular-nums text-[#171717]">
+          <div className="mt-2.5 text-[24px] sm:text-[27px] leading-none font-semibold font-mono tabular-nums tracking-tight text-slate-950">
             {loading ? "—" : metrics.abandonedLeadsCount}
           </div>
-          <div className="mt-3 pt-3 border-t border-black/[0.06] flex items-center justify-between text-[12px]">
-            <span className="text-[#737373]">Récupérable</span>
-            <span className="font-mono tabular-nums font-medium text-[#525252]">
+          <OxtraSparkBars tone="amber" activeCount={metrics.abandonedLeadsCount > 0 ? 16 : 6} />
+          <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[12px]">
+            <span className="text-slate-500">Récupérable</span>
+            <span className="font-mono tabular-nums font-medium text-slate-700">
               {fmt(metrics.recoverableRevenue)} F
             </span>
           </div>
@@ -622,26 +676,27 @@ export default function AdminOverviewPage() {
 
         <Link
           href="/admin/clicks"
-          className="bg-white rounded-[14px] border border-black/[0.08] hover:border-black/[0.16] shadow-[0_1px_2px_rgba(0,0,0,0.05)] p-5 flex flex-col justify-between transition-colors duration-150"
+          className="bg-white rounded-2xl border border-slate-200/80 hover:border-slate-300 shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 sm:p-5 flex flex-col justify-between transition-colors duration-150"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[13px] font-normal text-[#737373]">
+            <span className="text-[12.5px] font-medium text-slate-500">
               Visites boutique
             </span>
             {!loading && period !== "today" && (
-              <span className="text-[11px] font-mono tabular-nums font-medium text-[#15803d] bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-full">
-                +{fmt(analytics.todayViews)} aujourd&apos;hui
+              <span className="text-[11px] font-mono tabular-nums font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-2 py-0.5 rounded-full">
+                +{fmt(analytics.todayViews)}
               </span>
             )}
           </div>
-          <div className="mt-3 text-[26px] sm:text-[28px] leading-none font-medium font-mono tabular-nums text-[#171717]">
+          <div className="mt-2.5 text-[24px] sm:text-[27px] leading-none font-semibold font-mono tabular-nums tracking-tight text-slate-950">
             {loading
               ? "—"
               : fmt(period === "today" ? analytics.todayViews : analytics.totalViews)}
           </div>
-          <div className="mt-3 pt-3 border-t border-black/[0.06] flex items-center justify-between text-[12px]">
-            <span className="text-[#737373]">Clics commande</span>
-            <span className="font-mono tabular-nums font-medium text-[#525252]">
+          <OxtraSparkBars tone="slate" />
+          <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[12px]">
+            <span className="text-slate-500">Clics commande</span>
+            <span className="font-mono tabular-nums font-medium text-slate-700">
               {period === "today" ? analytics.todayClicks : analytics.totalClicks} ({analytics.ctr.toFixed(1)}%)
             </span>
           </div>
@@ -650,43 +705,43 @@ export default function AdminOverviewPage() {
 
       {/* 2.5 Moment visuel : barre de répartition du pipeline COD */}
       {pipelineShare.total > 0 && (
-        <section className="bg-white rounded-[14px] border border-black/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.05)] px-5 py-4">
+        <section className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)] px-5 py-4">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span className="text-[13px] font-medium text-[#171717]">
+            <span className="text-[13px] font-semibold text-slate-900">
               Répartition de la caisse COD
             </span>
-            <div className="flex flex-wrap items-center gap-4 text-[12px] text-[#525252]">
+            <div className="flex flex-wrap items-center gap-4 text-[12px] text-slate-600">
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#15803d]" />
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 <span>Encaissé {pipelineShare.deliveredPct}%</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#171717]" />
+                <span className="w-2 h-2 rounded-full bg-slate-900" />
                 <span>Validé en cours {pipelineShare.confirmedPct}%</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#d4d4d4]" />
+                <span className="w-2 h-2 rounded-full bg-slate-300" />
                 <span>À confirmer {pipelineShare.pendingPct}%</span>
               </span>
             </div>
           </div>
-          <div className="h-2 w-full rounded-full bg-[#f4f4f5] overflow-hidden flex">
+          <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden flex">
             {pipelineShare.deliveredPct > 0 && (
               <div
                 style={{ width: `${pipelineShare.deliveredPct}%` }}
-                className="h-full bg-[#15803d]"
+                className="h-full bg-emerald-500"
               />
             )}
             {pipelineShare.confirmedPct > 0 && (
               <div
                 style={{ width: `${pipelineShare.confirmedPct}%` }}
-                className="h-full bg-[#171717]"
+                className="h-full bg-slate-900"
               />
             )}
             {pipelineShare.pendingPct > 0 && (
               <div
                 style={{ width: `${pipelineShare.pendingPct}%` }}
-                className="h-full bg-[#d4d4d4]"
+                className="h-full bg-slate-300"
               />
             )}
           </div>
@@ -694,22 +749,22 @@ export default function AdminOverviewPage() {
       )}
 
       {/* 3. Flux opérationnel prioritaire : Commandes (7) & Relances (5) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <section className="lg:col-span-7 bg-white rounded-[14px] border border-black/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.05)] overflow-hidden">
-          <div className="px-5 py-4 border-b border-black/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <section className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <h2 className="text-[15px] font-medium text-[#171717]">
+              <h2 className="text-[15px] font-semibold text-slate-900">
                 Dernières commandes
               </h2>
               {metrics.pendingOrdersCount > 0 && (
-                <span className="text-[12px] font-mono tabular-nums text-[#737373]">
+                <span className="text-[12px] font-mono tabular-nums text-slate-500">
                   · {metrics.pendingOrdersCount} en attente
                 </span>
               )}
             </div>
 
             <div className="flex items-center justify-between sm:justify-end gap-3">
-              <div className="inline-flex p-0.5 rounded-[8px] bg-[#f4f4f5] text-[12px]">
+              <div className="inline-flex p-0.5 rounded-xl bg-slate-100 text-[12px]">
                 {(
                   [
                     { id: "all", label: "Toutes" },
@@ -721,10 +776,10 @@ export default function AdminOverviewPage() {
                     key={t.id}
                     type="button"
                     onClick={() => setOrderTab(t.id)}
-                    className={`h-7 px-2.5 rounded-[6px] transition-colors duration-150 cursor-pointer ${
+                    className={`h-7 px-2.5 rounded-lg transition-colors duration-150 cursor-pointer ${
                       orderTab === t.id
-                        ? "bg-white text-[#171717] font-medium shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
-                        : "text-[#737373] hover:text-[#171717] font-normal"
+                        ? "bg-white text-slate-950 font-medium shadow-[0_1px_2px_rgba(15,23,42,0.06)]"
+                        : "text-slate-500 hover:text-slate-900 font-normal"
                     }`}
                   >
                     {t.label}
@@ -734,10 +789,10 @@ export default function AdminOverviewPage() {
 
               <Link
                 href="/admin/orders"
-                className="text-[13px] font-normal text-[#525252] hover:text-[#171717] inline-flex items-center gap-1 transition-colors duration-150 shrink-0"
+                className="text-[13px] font-medium text-slate-600 hover:text-slate-950 inline-flex items-center gap-1 transition-colors duration-150 shrink-0"
               >
                 <span>Tout voir</span>
-                <ChevronRight className="w-4 h-4 stroke-[1.5] text-[#737373]" />
+                <ChevronRight className="w-4 h-4 stroke-[1.75] text-slate-400" />
               </Link>
             </div>
           </div>
@@ -824,24 +879,24 @@ export default function AdminOverviewPage() {
         </section>
 
         {/* Paniers à relancer (5 cols) */}
-        <section className="lg:col-span-5 bg-white rounded-[14px] border border-black/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.05)] overflow-hidden">
-          <div className="px-5 py-4 border-b border-black/[0.08] flex items-center justify-between gap-2">
+        <section className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <h2 className="text-[15px] font-medium text-[#171717]">
+              <h2 className="text-[15px] font-semibold text-slate-900">
                 Paniers à relancer
               </h2>
               {metrics.abandonedLeadsCount > 0 && (
-                <span className="text-[12px] font-mono tabular-nums text-[#737373]">
+                <span className="text-[12px] font-mono tabular-nums text-slate-500">
                   · {metrics.abandonedLeadsCount}
                 </span>
               )}
             </div>
             <Link
               href="/admin/prospects"
-              className="text-[13px] font-normal text-[#525252] hover:text-[#171717] inline-flex items-center gap-1 transition-colors duration-150"
+              className="text-[13px] font-medium text-slate-600 hover:text-slate-950 inline-flex items-center gap-1 transition-colors duration-150"
             >
               <span>Tout voir</span>
-              <ChevronRight className="w-4 h-4 stroke-[1.5] text-[#737373]" />
+              <ChevronRight className="w-4 h-4 stroke-[1.75] text-slate-400" />
             </Link>
           </div>
 
@@ -898,16 +953,16 @@ export default function AdminOverviewPage() {
       </div>
 
       {/* 4. Espace d'analyse unifié par onglets */}
-      <section className="bg-white rounded-[14px] border border-black/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.05)] overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-black/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="inline-flex p-1 rounded-[10px] bg-[#f4f4f5] self-start">
+      <section className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="inline-flex p-1 rounded-xl bg-slate-100 self-start">
             <button
               type="button"
               onClick={() => setWorkspaceTab("products")}
-              className={`h-8 px-3.5 rounded-[6px] text-[13px] transition-colors duration-150 cursor-pointer ${
+              className={`h-8 px-3.5 rounded-lg text-[13px] transition-colors duration-150 cursor-pointer ${
                 workspaceTab === "products"
-                  ? "bg-white text-[#171717] font-medium shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
-                  : "text-[#737373] hover:text-[#171717] font-normal"
+                  ? "bg-white text-slate-950 font-medium shadow-[0_1px_2px_rgba(15,23,42,0.06)]"
+                  : "text-slate-500 hover:text-slate-900 font-normal"
               }`}
             >
               Produits et trafic
@@ -915,10 +970,10 @@ export default function AdminOverviewPage() {
             <button
               type="button"
               onClick={() => setWorkspaceTab("cashflow")}
-              className={`h-8 px-3.5 rounded-[6px] text-[13px] transition-colors duration-150 cursor-pointer ${
+              className={`h-8 px-3.5 rounded-lg text-[13px] transition-colors duration-150 cursor-pointer ${
                 workspaceTab === "cashflow"
-                  ? "bg-white text-[#171717] font-medium shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
-                  : "text-[#737373] hover:text-[#171717] font-normal"
+                  ? "bg-white text-slate-950 font-medium shadow-[0_1px_2px_rgba(15,23,42,0.06)]"
+                  : "text-slate-500 hover:text-slate-900 font-normal"
               }`}
             >
               Point de caisse COD
