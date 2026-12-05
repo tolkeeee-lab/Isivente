@@ -19,6 +19,32 @@ export interface CatalogProduct {
 
 export const DEFAULT_CATALOG: CatalogProduct[] = [
   {
+    id: "egouttoir-cuisine-default",
+    title: "Égouttoir de Cuisine Multi-Rangements™ - Armoire Porte Relevable Anti-Poussière (65 × 30 × 80 cm)",
+    shortTitle: "Égouttoir de Cuisine Armoire",
+    slug: "egouttoir-cuisine",
+    price: 24900,
+    accentColor: "#B45309",
+    keywords: [
+      "egouttoir",
+      "égouttoir",
+      "egouttoir cuisine",
+      "etagere cuisine",
+      "étagère cuisine",
+      "porte relevable",
+      "armoire vaisselle",
+      "rangement evier",
+      "rangement évier",
+      "vaisselle",
+    ],
+    image_url: "/images/egouttoir-cuisine/hero-egouttoir-cuisine.jpg",
+    image: "/images/egouttoir-cuisine/hero-egouttoir-cuisine.jpg",
+    headline: "Libérez votre plan de travail et protégez votre vaisselle de la poussière grâce à l'égouttoir-armoire au-dessus de l'évier (65 × 30 × 80 cm) en acier carbone renforcé.",
+    bundles: [
+      { name: "Coffret Complet Égouttoir de Cuisine Multi-Rangements™ (Armoire Porte Relevable + Porte-Couteaux + Bac Éponge + Support Planche + Crochets)", price: 24900 }
+    ]
+  },
+  {
     id: "anti-cellulite-default",
     title: "Appareil de Massage Anti-Cellulite Pro™ - Aspiration & Chaleur Infrarouge (9 Niveaux + 10 Billes Magnétiques)",
     shortTitle: "Appareil Anti-Cellulite Pro",

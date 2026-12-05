@@ -161,6 +161,11 @@ const SLUG_TO_CANONICAL: Record<string, string> = {
   "masseur-anti-cellulite": "anti-cellulite",
   "appareil-anti-cellulite": "anti-cellulite",
   "ventouse-anti-cellulite": "anti-cellulite",
+  "egouttoir-cuisine": "egouttoir-cuisine",
+  "egouttoir": "egouttoir-cuisine",
+  "etagere-evier": "egouttoir-cuisine",
+  "etagere-cuisine": "egouttoir-cuisine",
+  "armoire-vaisselle": "egouttoir-cuisine",
 };
 
 const STANDALONE_LANDINGS = new Set([
@@ -173,6 +178,7 @@ const STANDALONE_LANDINGS = new Set([
   "masseur-genou",
   "poele-titane",
   "anti-cellulite",
+  "egouttoir-cuisine",
 ]);
 
 export function generateStaticParams() {
