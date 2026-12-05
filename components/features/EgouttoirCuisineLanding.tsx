@@ -15,6 +15,8 @@ import {
   ArrowRight,
   Award,
   MessageCircle,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 import { saveNewOrder } from "@/lib/ordersStorage";
 import { usePagePresence } from "@/hooks/usePagePresence";
@@ -157,7 +159,42 @@ export default function EgouttoirCuisineLanding({
   const [address, setAddress] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [orderError, setOrderError] = useState("");
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const [isVideoMuted, setIsVideoMuted] = useState(true);
   const orderSectionRef = useRef<HTMLDivElement>(null);
+  const videoContainerRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const el = videoContainerRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setShouldLoadVideo(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShouldLoadVideo(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "250px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const toggleVideoSound = () => {
+    const nextMuted = !isVideoMuted;
+    setIsVideoMuted(nextMuted);
+    if (videoRef.current) {
+      videoRef.current.muted = nextMuted;
+      if (!nextMuted) {
+        videoRef.current.play().catch(() => {});
+      }
+    }
+  };
 
   // Pilier 3 : Défilement automatique du carrousel avec pause au survol
   useEffect(() => {
@@ -555,7 +592,82 @@ export default function EgouttoirCuisineLanding({
           </div>
         </section>
 
-        {/* ── 9. DIMENSIONS EXACTES & PREUVE DE ROBUSTESSE (VISUELS COMPLEMENTAIRES) ── */}
+        {/* ── 9. DÉMONSTRATION VIDÉO AUTOPLAY (LAZY-MOUNT ULTRA-RAPIDE) ── */}
+        <section
+          ref={videoContainerRef}
+          className="bg-white rounded-3xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4"
+        >
+          <div className="text-center space-y-1.5">
+            <span className="inline-block text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-50 px-3 py-1 rounded-full border border-amber-200/60">
+              Démonstration Réelle
+            </span>
+            <h2 className="text-xl sm:text-2xl font-black text-slate-950">
+              Voyez l&apos;Égouttoir-Armoire en Conditions Réelles
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600">
+              Installation au-dessus de l&apos;évier, grande capacité et porte relevable anti-poussière.
+            </p>
+          </div>
+
+          <div className="relative mx-auto max-w-sm aspect-9/16 rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 shadow-md">
+            {shouldLoadVideo ? (
+              <video
+                ref={videoRef}
+                src="/videos/egouttoir-cuisine-demo.mp4"
+                poster="/images/egouttoir-cuisine/video-poster.jpg"
+                autoPlay
+                muted={isVideoMuted}
+                playsInline
+                loop
+                controls
+                preload="metadata"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <Image
+                src="/images/egouttoir-cuisine/video-poster.jpg"
+                alt="Aperçu vidéo Égouttoir de Cuisine Multi-Rangements"
+                fill
+                loading="lazy"
+                sizes="(max-width: 768px) 90vw, 384px"
+                className="object-cover"
+              />
+            )}
+
+            {shouldLoadVideo && (
+              <button
+                type="button"
+                onClick={toggleVideoSound}
+                aria-label={isVideoMuted ? "Activer le son" : "Couper le son"}
+                className="absolute top-3 right-3 z-10 px-3 py-1.5 rounded-full bg-black/70 hover:bg-black/85 text-white text-xs font-bold backdrop-blur-xs flex items-center gap-1.5 shadow-md transition-all active:scale-95 cursor-pointer"
+              >
+                {isVideoMuted ? (
+                  <>
+                    <VolumeX className="w-3.5 h-3.5 text-amber-300" />
+                    <span>Activer le son</span>
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>Son activé</span>
+                  </>
+                )}
+              </button>
+            )}
+          </div>
+
+          <div className="text-center">
+            <button
+              onClick={scrollToOrder}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-amber-700 hover:bg-amber-800 text-white text-xs sm:text-sm font-extrabold rounded-2xl shadow-sm transition-all active:scale-95 cursor-pointer"
+            >
+              <span>Commander ({selectedBundle.price.toLocaleString("fr-FR")} FCFA)</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </section>
+
+        {/* ── 9B. DIMENSIONS EXACTES & PREUVE DE ROBUSTESSE (VISUELS COMPLEMENTAIRES) ── */}
         <section className="bg-white rounded-3xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-5">
           <div className="text-center space-y-1.5">
             <span className="inline-block text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-50 px-3 py-1 rounded-full border border-amber-200/60">
