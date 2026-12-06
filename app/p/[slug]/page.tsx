@@ -166,6 +166,11 @@ const SLUG_TO_CANONICAL: Record<string, string> = {
   "etagere-evier": "egouttoir-cuisine",
   "etagere-cuisine": "egouttoir-cuisine",
   "armoire-vaisselle": "egouttoir-cuisine",
+  "powerbank-magsafe": "powerbank-magsafe",
+  "powerbank": "powerbank-magsafe",
+  "batterie-externe": "powerbank-magsafe",
+  "batterie-magnetique": "powerbank-magsafe",
+  "chargeur-magsafe": "powerbank-magsafe",
 };
 
 const STANDALONE_LANDINGS = new Set([
@@ -179,6 +184,7 @@ const STANDALONE_LANDINGS = new Set([
   "poele-titane",
   "anti-cellulite",
   "egouttoir-cuisine",
+  "powerbank-magsafe",
 ]);
 
 export function generateStaticParams() {

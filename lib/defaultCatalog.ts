@@ -19,6 +19,32 @@ export interface CatalogProduct {
 
 export const DEFAULT_CATALOG: CatalogProduct[] = [
   {
+    id: "powerbank-magsafe-default",
+    title: "Batterie Externe Magnétique 3-en-1 Sans Fil 15W™ - Ultra-Fine 117g & Écran LED",
+    shortTitle: "Batterie Magnétique 3-en-1 15W",
+    slug: "powerbank-magsafe",
+    price: 19900,
+    accentColor: "#EA580C",
+    keywords: [
+      "powerbank",
+      "power bank",
+      "batterie externe",
+      "magsafe",
+      "chargeur sans fil",
+      "chargeur magnetique",
+      "batterie 3 en 1",
+      "15w",
+      "moxiaomiao",
+      "recharge rapide",
+    ],
+    image_url: "/images/powerbank-magsafe/hero-powerbank-magsafe.jpg",
+    image: "/images/powerbank-magsafe/hero-powerbank-magsafe.jpg",
+    headline: "Ne tombez plus jamais à 5 % dehors ! Chargez sans fil 15W jusqu'à 3 appareils (téléphone, montre, écouteurs) avec cette batterie ultra-fine de 117 g à écran digital.",
+    bundles: [
+      { name: "Coffret Complet Batterie Externe Magnétique 3-en-1 15W™ (Écran LED + Câble intégré + Notice)", price: 19900 }
+    ]
+  },
+  {
     id: "egouttoir-cuisine-default",
     title: "Égouttoir de Cuisine Multi-Rangements™ - Armoire Porte Relevable Anti-Poussière (65 × 30 × 80 cm)",
     shortTitle: "Égouttoir de Cuisine Armoire",
