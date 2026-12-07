@@ -561,6 +561,99 @@ export default function EgouttoirCuisineLanding({
           </div>
         </div>
 
+        {/* ── 7B. OPTION GRANDE CAPACITÉ : MODÈLE DOUBLE ARMOIRE (2 PORTES RELEVABLES - 34 950 F) ── */}
+        <section
+          className="bg-white rounded-3xl p-4 sm:p-6 border border-amber-200/80 shadow-sm space-y-5"
+          onMouseEnter={() => setIsDoubleHovered(true)}
+          onMouseLeave={() => setIsDoubleHovered(false)}
+        >
+          <div className="text-center space-y-1.5">
+            <span className="inline-block text-xs font-bold uppercase tracking-wider text-amber-900 bg-amber-100/80 px-3 py-1 rounded-full border border-amber-300/70">
+              Option Grande Capacité • 2 Étages Fermés
+            </span>
+            <h2 className="text-xl sm:text-2xl font-black text-slate-950">
+              Besoin d&apos;Encore Plus d&apos;Espace ? Modèle Double Armoire (34 950 FCFA)
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
+              2 compartiments séparés avec <strong>2 portes relevables anti-poussière</strong> pour
+              ranger d&apos;un côté vos bols et tasses, et de l&apos;autre toutes vos assiettes.
+            </p>
+          </div>
+
+          <div className="relative aspect-square w-full max-w-xl mx-auto rounded-2xl overflow-hidden bg-slate-50 border border-slate-100">
+            <Image
+              src={DOUBLE_CAROUSEL_IMAGES[doubleImgIndex].src}
+              alt={DOUBLE_CAROUSEL_IMAGES[doubleImgIndex].alt}
+              fill
+              loading="lazy"
+              sizes="(max-width: 768px) 100vw, 600px"
+              className="object-cover transition-opacity duration-500"
+            />
+            <button
+              type="button"
+              onClick={() =>
+                setDoubleImgIndex((prev) =>
+                  prev === 0 ? DOUBLE_CAROUSEL_IMAGES.length - 1 : prev - 1
+                )
+              }
+              aria-label="Vue Double Armoire précédente"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-800 flex items-center justify-center shadow-md cursor-pointer"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                setDoubleImgIndex((prev) => (prev + 1) % DOUBLE_CAROUSEL_IMAGES.length)
+              }
+              aria-label="Vue Double Armoire suivante"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-800 flex items-center justify-center shadow-md cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-5 gap-2 max-w-xl mx-auto">
+            {DOUBLE_CAROUSEL_IMAGES.map((img, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => setDoubleImgIndex(i)}
+                className={`relative aspect-square rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
+                  i === doubleImgIndex
+                    ? "border-amber-700 ring-2 ring-amber-700/20"
+                    : "border-transparent opacity-65 hover:opacity-100"
+                }`}
+              >
+                <Image src={img.src} alt="" fill loading="lazy" sizes="80px" className="object-cover" />
+              </button>
+            ))}
+          </div>
+
+          <div className="text-center">
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedBundle(BUNDLES[1]);
+                recordInteraction();
+                trackAddToCart({
+                  content_name: BUNDLES[1].name,
+                  content_ids: [slug, "double"],
+                  value: BUNDLES[1].price,
+                  currency: "XOF",
+                });
+                if (orderSectionRef.current) {
+                  orderSectionRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+              }}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-slate-950 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold rounded-2xl shadow-sm transition-all active:scale-95 cursor-pointer"
+            >
+              <span>Choisir le Modèle Double Armoire (34 950 FCFA)</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </section>
+
         {/* ── 8. GRILLE DES 4 BÉNÉFICES MAJEURS ── */}
         <section className="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200/80 shadow-sm space-y-6">
           <div className="text-center space-y-2">
@@ -765,99 +858,6 @@ export default function EgouttoirCuisineLanding({
               className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-amber-700 hover:bg-amber-800 text-white text-xs sm:text-sm font-extrabold rounded-2xl shadow-sm transition-all active:scale-95 cursor-pointer"
             >
               <span>Commander ({selectedBundle.price.toLocaleString("fr-FR")} FCFA)</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-        </section>
-
-        {/* ── 9C. OPTION GRANDE CAPACITÉ : MODÈLE DOUBLE ARMOIRE (2 PORTES RELEVABLES - 34 950 F) ── */}
-        <section
-          className="bg-white rounded-3xl p-4 sm:p-6 border border-amber-200/80 shadow-sm space-y-5"
-          onMouseEnter={() => setIsDoubleHovered(true)}
-          onMouseLeave={() => setIsDoubleHovered(false)}
-        >
-          <div className="text-center space-y-1.5">
-            <span className="inline-block text-xs font-bold uppercase tracking-wider text-amber-900 bg-amber-100/80 px-3 py-1 rounded-full border border-amber-300/70">
-              Option Grande Capacité • 2 Étages Fermés
-            </span>
-            <h2 className="text-xl sm:text-2xl font-black text-slate-950">
-              Besoin d&apos;Encore Plus d&apos;Espace ? Découvrez le Modèle Double Armoire (34 950 FCFA)
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
-              2 compartiments séparés avec <strong>2 portes relevables anti-poussière</strong> pour
-              ranger d&apos;un côté vos bols et tasses, et de l&apos;autre toutes vos assiettes.
-            </p>
-          </div>
-
-          <div className="relative aspect-square w-full max-w-xl mx-auto rounded-2xl overflow-hidden bg-slate-50 border border-slate-100">
-            <Image
-              src={DOUBLE_CAROUSEL_IMAGES[doubleImgIndex].src}
-              alt={DOUBLE_CAROUSEL_IMAGES[doubleImgIndex].alt}
-              fill
-              loading="lazy"
-              sizes="(max-width: 768px) 100vw, 600px"
-              className="object-cover transition-opacity duration-500"
-            />
-            <button
-              type="button"
-              onClick={() =>
-                setDoubleImgIndex((prev) =>
-                  prev === 0 ? DOUBLE_CAROUSEL_IMAGES.length - 1 : prev - 1
-                )
-              }
-              aria-label="Vue Double Armoire précédente"
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-800 flex items-center justify-center shadow-md cursor-pointer"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                setDoubleImgIndex((prev) => (prev + 1) % DOUBLE_CAROUSEL_IMAGES.length)
-              }
-              aria-label="Vue Double Armoire suivante"
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-800 flex items-center justify-center shadow-md cursor-pointer"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-5 gap-2 max-w-xl mx-auto">
-            {DOUBLE_CAROUSEL_IMAGES.map((img, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => setDoubleImgIndex(i)}
-                className={`relative aspect-square rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
-                  i === doubleImgIndex
-                    ? "border-amber-700 ring-2 ring-amber-700/20"
-                    : "border-transparent opacity-65 hover:opacity-100"
-                }`}
-              >
-                <Image src={img.src} alt="" fill loading="lazy" sizes="80px" className="object-cover" />
-              </button>
-            ))}
-          </div>
-
-          <div className="text-center">
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedBundle(BUNDLES[1]);
-                recordInteraction();
-                trackAddToCart({
-                  content_name: BUNDLES[1].name,
-                  content_ids: [slug, "double"],
-                  value: BUNDLES[1].price,
-                  currency: "XOF",
-                });
-                if (orderSectionRef.current) {
-                  orderSectionRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-                }
-              }}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-slate-950 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold rounded-2xl shadow-sm transition-all active:scale-95 cursor-pointer"
-            >
-              <span>Choisir le Modèle Double Armoire (34 950 FCFA)</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
