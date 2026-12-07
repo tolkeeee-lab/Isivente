@@ -171,6 +171,10 @@ const SLUG_TO_CANONICAL: Record<string, string> = {
   "batterie-externe": "powerbank-magsafe",
   "batterie-magnetique": "powerbank-magsafe",
   "chargeur-magsafe": "powerbank-magsafe",
+  "support-ventile": "support-ventile",
+  "refroidisseur-pc": "support-ventile",
+  "ventilateur-pc": "support-ventile",
+  "support-pc": "support-ventile",
 };
 
 const STANDALONE_LANDINGS = new Set([
@@ -185,6 +189,7 @@ const STANDALONE_LANDINGS = new Set([
   "anti-cellulite",
   "egouttoir-cuisine",
   "powerbank-magsafe",
+  "support-ventile",
 ]);
 
 export function generateStaticParams() {

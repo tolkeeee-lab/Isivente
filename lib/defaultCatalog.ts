@@ -19,6 +19,30 @@ export interface CatalogProduct {
 
 export const DEFAULT_CATALOG: CatalogProduct[] = [
   {
+    id: "support-ventile-default",
+    title: "Support Ventilé Refroidisseur PC Portable 6 Ventilateurs™ - Inclinaison 4 Niveaux (Jusqu'à 17,3\")",
+    shortTitle: "Support Ventilé PC 6 Ventilateurs",
+    slug: "support-ventile",
+    price: 24900,
+    accentColor: "#1D4ED8",
+    keywords: [
+      "support ventile",
+      "support ventilé",
+      "refroidisseur pc",
+      "ventilateur pc",
+      "support ordinateur",
+      "cooling pad",
+      "surchauffe pc",
+      "6 ventilateurs",
+    ],
+    image_url: "/images/support-ventile/hero-support-ventile.jpg",
+    image: "/images/support-ventile/hero-support-ventile.jpg",
+    headline: "Protégez votre ordinateur portable de la surchauffe et travaillez plus confortablement grâce aux 6 ventilateurs puissants et à l'inclinaison réglable sur 4 niveaux.",
+    bundles: [
+      { name: "Coffret Complet Support Ventilé PC Portable 6 Ventilateurs™ (Compatible jusqu'à 17,3\" + Câble USB)", price: 24900 }
+    ]
+  },
+  {
     id: "powerbank-magsafe-default",
     title: "Batterie Externe Magnétique 3-en-1 Sans Fil 15W™ - Ultra-Fine 117g & Écran LED",
     shortTitle: "Batterie Magnétique 3-en-1 15W",
