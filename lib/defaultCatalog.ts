@@ -91,7 +91,8 @@ export const DEFAULT_CATALOG: CatalogProduct[] = [
     image: "/images/egouttoir-cuisine/hero-egouttoir-cuisine.jpg",
     headline: "Libérez votre plan de travail et protégez votre vaisselle de la poussière grâce à l'égouttoir-armoire au-dessus de l'évier (65 × 30 × 80 cm) en acier carbone renforcé.",
     bundles: [
-      { name: "Coffret Complet Égouttoir de Cuisine Multi-Rangements™ (Armoire Porte Relevable + Porte-Couteaux + Bac Éponge + Support Planche + Crochets)", price: 24900 }
+      { name: "Modèle Classique 1 Porte Relevable™ (65 × 30 × 80 cm + 5 Accessoires)", price: 24900 },
+      { name: "Modèle Double Armoire 2 Portes Relevables™ (Grande Capacité + 5 Accessoires)", price: 34950 }
     ]
   },
   {
